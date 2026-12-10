@@ -73,7 +73,10 @@ app.use((req, res, next) => {
             userAgent,
             req.usuario?.id ?? null
         ).catch((erro) => {
-            console.error("[ERRO AO REGISTRAR LOG]", erro.message);
+            console.error(
+                "[ERRO AO REGISTRAR LOG]",
+                erro.message
+            );
         });
     });
 
@@ -81,7 +84,7 @@ app.use((req, res, next) => {
 });
 
 // ========================================
-// ROTA PÚBLICA DE STATUS DA API
+// ROTA PÚBLICA DE STATUS
 // ========================================
 
 app.get("/", (req, res) => {
@@ -99,7 +102,6 @@ app.use((req, res, next) => {
     const rota = req.path;
     const metodo = req.method;
 
-    // Rotas públicas de usuários
     const rotaPublicaUsuario =
         metodo === "POST" &&
         [
@@ -110,7 +112,6 @@ app.use((req, res, next) => {
             "/users/redefinir-senha"
         ].includes(rota);
 
-    // Consultas públicas de produtos
     const consultaPublicaProduto =
         metodo === "GET" &&
         (
@@ -123,14 +124,13 @@ app.use((req, res, next) => {
         return next();
     }
 
-    // Demais rotas exigem autenticação e autorização
     autenticar(req, res, () => {
         autorizar(req, res, next);
     });
 });
 
 // ========================================
-// ROTAS
+// REGISTRO DAS ROTAS
 // ========================================
 
 app.use(routes.usersRoutes);
@@ -147,11 +147,9 @@ app.use(routes.logsRoutes);
 // ========================================
 
 app.use((req, res) => {
-    if (!res.headersSent) {
-        res.status(404).json({
-            mensagem: "Rota não encontrada."
-        });
-    }
+    res.status(404).json({
+        mensagem: "Rota não encontrada."
+    });
 });
 
 // ========================================
@@ -186,7 +184,9 @@ app.use((erro, req, res, next) => {
 
 if (require.main === module) {
     app.listen(PORT, () => {
-        console.log(`Servidor Express rodando na porta ${PORT}`);
+        console.log(
+            `Servidor Express rodando na porta ${PORT}`
+        );
     });
 }
 

@@ -1,4 +1,4 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 
 const { Pool } = require("pg");
 
@@ -19,10 +19,10 @@ if (databaseUrl) {
         max: 10
     };
 } else {
-    // Banco local: utiliza as configuraÃ§Ãµes do seu arquivo .env.
+    // Banco local: utiliza as configurações do seu arquivo .env.
     if (emProducao) {
         throw new Error(
-            "DATABASE_URL nÃ£o configurada. Configure o banco PostgreSQL no Heroku."
+            "DATABASE_URL não configurada. Configure o banco PostgreSQL no Heroku."
         );
     }
 
@@ -42,7 +42,7 @@ const pool = new Pool(configuracao);
 
 pool.on("error", (erro) => {
     console.error(
-        "[ERRO NA CONEXÃƒO COM O BANCO DE DADOS]",
+        "NEON_DATABASE_URL não configurada no Heroku.",
         erro.message
     );
 });
